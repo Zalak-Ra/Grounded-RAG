@@ -2,8 +2,6 @@
 
 Grounded RAG is a modular, local-first Retrieval-Augmented Generation system built from an exploratory notebook and refactored into a production-style Python package.
 
-It is designed to look like a strong portfolio project rather than a toy demo: configurable ingestion, hybrid retrieval, reranking, grounded prompting, citations, fallback handling, caching, evaluation, tests, and both CLI and API interfaces are all included.
-
 ## Highlights
 
 - Multi-format ingestion for PDF, Markdown, and plain text documents
@@ -17,30 +15,6 @@ It is designed to look like a strong portfolio project rather than a toy demo: c
 - Built-in evaluation for recall@k, MRR, citation hit rate, and term coverage
 - CLI and FastAPI interfaces for local usage and service deployment
 
-## Architecture
-
-```mermaid
-flowchart LR
-    A["Documents (PDF / MD / TXT)"] --> B["Ingestion Pipeline"]
-    B --> C["Cleaning + Section Split"]
-    C --> D["Chunking (size + overlap)"]
-    D --> E["Embedding Generation"]
-    D --> F["BM25 Lexical Index"]
-    E --> G["Dense Vector Index"]
-    H["User Query"] --> I["Query Normalization"]
-    I --> J["Dense Retrieval"]
-    I --> K["Lexical Retrieval"]
-    G --> J
-    F --> K
-    J --> L["Hybrid Score Fusion"]
-    K --> L
-    L --> M["Optional Reranking"]
-    M --> N["Grounded Prompt Builder"]
-    N --> O["LLM / Rule-Based Fallback"]
-    M --> P["Citations + Confidence Score"]
-    O --> Q["Answer"]
-    P --> Q
-```
 
 ## Repository Layout
 
